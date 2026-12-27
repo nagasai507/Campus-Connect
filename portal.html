@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusConnect | College Portal</title>
+<link rel="stylesheet" href="/css/dashboard.css"><link rel="stylesheet" href="/css/portal.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<script src="/js/portal.js" defer></script>
+</head>
+<body>
+<div class="dashboard">
+<aside class="sidebar" id="sidebar"><a class="sidebar-logo" href="/dashboard.html"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</a><div id="scope"></div><ul class="sidebar-menu" id="nav"></ul></aside>
+<main class="main-content">
+<div class="topbar"><button class="sidebar-btn" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="search" placeholder="Search this page" aria-label="Search this page"></div>
+<div class="topbar-actions"><button class="icon-btn" id="darkMode" title="Switch theme" aria-label="Switch theme">◐</button><div class="profile"><div class="avatar-circle" id="avatarCircle">?</div><div><h4 id="username">Loading</h4><span id="userRole"></span></div></div><button class="icon-btn" id="logout" title="Sign out" aria-label="Sign out">↪</button></div></div>
+<div id="banner" class="banner" hidden></div><div id="toast" aria-live="polite" role="status"></div>
+<section id="content" aria-live="polite"><h1>Loading your campus portal…</h1></section>
+</main></div>
+<dialog id="editor"><div class="dialog-head"><h2 id="editorTitle"></h2><button id="closeEditor" aria-label="Close dialog">×</button></div><form id="editorForm"><div id="editorFields"></div><p class="error" id="editorError" role="alert"></p><div class="buttons"><button type="button" id="cancelEditor" class="secondary">Cancel</button><button type="submit" class="primary" id="saveEditor">Save</button></div></form></dialog>
+</body></html>
