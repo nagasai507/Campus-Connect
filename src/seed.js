@@ -1,0 +1,43 @@
+'use strict';
+const {today}=require('./domain');
+const {randomUUID}=require('node:crypto');
+function dateIn(days){const d=new Date(Date.now()+days*86400000);return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+async function seed(store,portal){
+  if(await store.get('meta','demo-seed-v2'))return;
+  if((await store.list('users')).length)throw new Error('Demo DB already contains users; use a clean dedicated demo data directory.');
+  const root={email:'admin@demo.campus.local',role:'Admin'};
+  const pwd='CampusDemo!2027';
+  const admin=await portal.createAccount(root,{email:root.email,name:'Demo Administrator',password:pwd,role:'Admin',rollNumber:'ADMIN-DEMO',departmentId:'',classId:'',phone:''},{bootstrap:true,demo:true});
+  const create=(k,d)=>portal.create(admin,k,d);
+  const dep=await create('departments',{name:'Computer Science and Engineering',code:'CSE'});
+  const ece=await create('departments',{name:'Electronics and Communication',code:'ECE'});
+  const c=await create('classes',{name:'CSE 4A',departmentId:dep.id,year:4,semester:8,section:'A'});
+  const c2=await create('classes',{name:'ECE 4A',departmentId:ece.id,year:4,semester:8,section:'A'});
+  const s=await create('subjects',{name:'Software Engineering',code:'SE401',classId:c.id,credits:3});
+  const s2=await create('subjects',{name:'Database Systems',code:'DB402',classId:c.id,credits:3});
+  const x=await create('subjects',{name:'Embedded Systems',code:'ES401',classId:c2.id,credits:3});
+  const account=async (name,prefix,role,departmentId,classId='')=>portal.createAccount(admin,{email:prefix+'@demo.campus.local',name,password:pwd,role,rollNumber:prefix.toUpperCase()+'-DEMO',departmentId,classId,phone:''},{demo:true});
+  const faculty=await account('Demo Faculty','faculty','Faculty',dep.id);
+  await account('Demo HOD','hod','HOD',dep.id);
+  const student=await account('Demo Student','student','Student',dep.id,c.id);
+  const student2=await account('Other Demo Student','student2','Student',dep.id,c.id);
+  const other=await account('Other Department Student','ece','Student',ece.id,c2.id);
+  await create('allocations',{facultyId:faculty.email,subjectId:s.id});
+  await create('allocations',{facultyId:faculty.email,subjectId:s2.id});
+  for(const st of [student,student2])for(let i=0;i<5;i++)await create('attendance',{studentId:st.email,subjectId:s.id,date:dateIn(-i),status:i===4?'Absent':'Present'});
+  await create('attendance',{studentId:other.email,subjectId:x.id,date:today(),status:'Present'});
+  let result=await create('results',{studentId:student.email,subjectId:s.id,assessment:'Internal Assessment 1',marks:24,maximum:30});
+  result=await portal.transition(admin,'results',result.id,{status:'Submitted'});await portal.transition(admin,'results',result.id,{status:'Published'});
+  await create('results',{studentId:student.email,subjectId:s2.id,assessment:'Internal Assessment 1',marks:25,maximum:30});
+  await create('notices',{title:'Welcome to the Campus Connect pilot',message:'All names and records here are synthetic. Explore the different roles and workflows without using real student data.',departmentId:'',date:today()});
+  await create('events',{title:'Demo project exhibition',description:'A simulated college event to test registration.',date:dateIn(7),time:'10:00',location:'Seminar Hall (demo)',capacity:50});
+  await create('jobs',{company:'Sample Software Company',title:'Graduate Developer (demonstration only)',description:'Fictional placement notice for testing applications. No real vacancy.',deadline:dateIn(14),location:'Demo',eligibility:'Demo only'});
+  await create('buses',{name:'Demo Bus 1',route:'College gate – Sample stop',departure:'08:15',contact:'Contact transport office'});
+  await create('timetable',{subjectId:s.id,weekday:'Monday',start:'09:00',end:'10:00',room:'Demo Room 101'});
+  const sample=Buffer.from('DEMO study material — Software Engineering\nRequirements, design, testing and maintenance are stages of software development.\nAll records are synthetic.','utf8');
+  const fileId=randomUUID();await store.insert('files',fileId,{id:fileId,owner:admin.email,filename:'demo-study-material.txt',size:sample.length,data:sample.toString('base64'),createdAt:new Date().toISOString()});
+  await create('notes',{title:'Software engineering overview',subjectId:s.id,description:'Synthetic sample study material',file:{id:fileId,filename:'demo-study-material.txt'}});
+  await create('assignments',{title:'Software design exercise',subjectId:s.id,instructions:'Describe a use case and design a simple class diagram.',due:dateIn(14)});
+  await store.insert('meta','demo-seed-v2',{ready:true});
+}
+module.exports={seed};
