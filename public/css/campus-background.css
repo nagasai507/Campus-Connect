@@ -1,0 +1,143 @@
+/* Common campus background */
+body {
+    isolation: isolate;
+    --campus-overlay: rgba(8, 22, 45, 0.68);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20px;
+    z-index: -20;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--campus-overlay), var(--campus-overlay)),
+        url('../images/campus-hero.png') center / cover no-repeat;
+    filter: blur(6px);
+}
+
+/* Keep the light theme readable */
+body.light,
+body.light-theme {
+    --campus-overlay: rgba(235, 245, 255, 0.76);
+}
+/* ===== CHARCOAL & GOLD THEME ===== */
+:root {
+    --primary: #a16207;
+    --secondary: #f2c76e;
+    --accent: #f2c76e;
+    --blue: #f2c76e;
+    --dark: #242220;
+    --dark2: #36312b;
+    --text: #ded7ca;
+    --gold-gradient: linear-gradient(135deg, #a16207, #f2c76e);
+}
+
+/* Dark theme and blurred campus background */
+body:not(.light):not(.light-theme) {
+    background: #242220;
+    --campus-overlay: rgba(35, 32, 28, 0.56);
+    --surface: rgba(30, 28, 26, 0.92);
+    --fg: #fffaf0;
+    --muted: #ccc3b3;
+    --border2: rgba(242, 199, 110, 0.22);
+    --glass: rgba(255, 248, 225, 0.10);
+}
+
+/* Dashboard cards, sidebar and topbar */
+body:not(.light):not(.light-theme) .sidebar,
+body:not(.light):not(.light-theme) .topbar {
+    background: rgba(36, 34, 32, 0.80);
+    border-color: var(--border2);
+}
+
+.metric, .panel {
+    background: var(--surface);
+    border-color: var(--border2);
+}
+
+/* Gold buttons and selected navigation */
+body .sidebar-menu a:hover,
+body .sidebar-menu a.active,
+.primary, .primary-btn, .login-btn,
+.home-btn, .login-link, .register-btn,
+.about-btn, .module-btn, .submit-btn,
+.download-btn, .sidebar-btn, .avatar-circle,
+.account-info .login-btn {
+    background: var(--gold-gradient);
+    color: #241b0b;
+}
+
+body .sidebar-menu a.active span:first-child,
+body .sidebar-menu a:hover span:first-child {
+    color: #241b0b;
+}
+
+/* Gold charts and progress bars */
+.bar span, .progress span,
+.progress-bar span, .skill-progress span {
+    background: var(--gold-gradient);
+}
+
+/* Gold icons, highlights and links */
+.sidebar-logo::before,
+.sidebar-logo i, .sidebar-menu a i,
+.sidebar-menu a span:first-child,
+.logo i, .search-box i,
+.stat h2, .stat-box h2, .stat-box i,
+.card i, .feature-card i, .module-card i,
+.ai-card i, .student-card i,
+.faculty-card i, .placement-card i,
+.section-title h2 span, .input-field i,
+.register-form h2 span, .options a,
+.register a, a.file, details summary {
+    color: var(--accent);
+}
+
+.feature-card::after, .module-card::before,
+nav ul li a::after {
+    background: var(--gold-gradient);
+}
+
+/* Keep forms and dialogs readable */
+.badge {
+    background: rgba(161, 98, 7, 0.18);
+}
+
+#toast {
+    background: #242220;
+    border-color: #f2c76e;
+}
+
+/* Warm light theme */
+body.light, body.light-theme {
+    background: #f5eee2;
+    --campus-overlay: rgba(247, 239, 222, 0.78);
+    --surface: rgba(255, 252, 245, 0.94);
+    --fg: #30281c;
+    --muted: #695c47;
+    --text: #695c47;
+    --border2: #dfd0b4;
+    --glass: #f6efe2;
+    --accent: #8a580c;
+    --blue: #8a580c;
+}
+
+body.light .sidebar,
+body.light .topbar {
+    background: #fffaf0;
+}
+
+body.light a.file {
+    color: #8a580c;
+}
+
+/* Scrollbars and text selection */
+::-webkit-scrollbar-thumb {
+    background: var(--gold-gradient);
+}
+
+::selection {
+    background: #f2c76e;
+    color: #242220;
+}
